@@ -278,20 +278,25 @@
   });
 
   /* ------------------------------------------------------------------------
-     6. KINETIC VELOCITY MARQUEE
+     6. REFINED KINETIC CAPABILITY STRIP (SMOOTH & HOVER-SLOW)
      ------------------------------------------------------------------------ */
   const marqueeTrack = document.getElementById('marqueeTrack1');
   if (marqueeTrack && !prefersReduced) {
     let offset = 0;
-    const baseSpeed = 0.75;
+    let isHovered = false;
+    const baseSpeed = 0.5;
+
+    marqueeTrack.addEventListener('mouseenter', () => { isHovered = true; });
+    marqueeTrack.addEventListener('mouseleave', () => { isHovered = false; });
 
     function tickMarquee() {
       const firstGroup = marqueeTrack.firstElementChild;
       if (firstGroup) {
         const groupWidth = firstGroup.offsetWidth;
-        const boost = Math.min(Math.abs(scrollVelocity) * 0.14, 6);
+        const boost = Math.min(Math.abs(scrollVelocity) * 0.08, 3.2);
         const dir = scrollVelocity < -0.5 ? -1 : 1;
-        offset += (baseSpeed + boost) * dir;
+        const speed = isHovered ? 0.14 : (baseSpeed + boost);
+        offset += speed * dir;
 
         if (offset >= groupWidth) offset -= groupWidth;
         if (offset < 0) offset += groupWidth;
