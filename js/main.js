@@ -1,5 +1,5 @@
 /* ==========================================================================
-   U-VIBE Renewal — GSAP ScrollTrigger, Lenis, Magnetic & Micro-Interactions
+   U-VIBE — Crisp Modern Commerce Studio Interactions & Motion
    ========================================================================== */
 (function () {
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -14,31 +14,24 @@
      1. LENIS SMOOTH SCROLL
      ------------------------------------------------------------------------ */
   let lenis = null;
-  let scrollVelocity = 0;
 
   if (typeof window.Lenis !== 'undefined' && !prefersReduced) {
     lenis = new Lenis({
-      duration: 1.15,
+      duration: 1.08,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
-      touchMultiplier: 1.4
+      touchMultiplier: 1.35
     });
 
-    lenis.on('scroll', (e) => {
-      scrollVelocity = e.velocity || 0;
+    lenis.on('scroll', () => {
       if (hasScrollTrigger) ScrollTrigger.update();
     });
 
     if (hasGSAP) {
-      gsap.ticker.add((time) => {
-        lenis.raf(time * 1000);
-      });
+      gsap.ticker.add((time) => lenis.raf(time * 1000));
       gsap.ticker.lagSmoothing(0);
     } else {
-      const raf = (t) => {
-        lenis.raf(t);
-        requestAnimationFrame(raf);
-      };
+      const raf = (t) => { lenis.raf(t); requestAnimationFrame(raf); };
       requestAnimationFrame(raf);
     }
   }
@@ -47,13 +40,12 @@
     const el = document.querySelector(selector);
     if (!el) return;
     if (lenis) {
-      lenis.scrollTo(el, { offset: -72, duration: 1.2 });
+      lenis.scrollTo(el, { offset: -76, duration: 1.1 });
     } else {
       el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   }
 
-  // Smooth anchor links
   document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
     anchor.addEventListener('click', (e) => {
       const href = anchor.getAttribute('href');
@@ -65,87 +57,50 @@
   });
 
   /* ------------------------------------------------------------------------
-     2. CINEMATIC PRELOADER + HERO ENTRANCE
+     2. SNAPPY LIGHT PRELOADER + HERO ENTRANCE
      ------------------------------------------------------------------------ */
   const preloader = document.getElementById('preloader');
   const preloaderBar = document.getElementById('preloaderBar');
-  const preloaderPercent = document.getElementById('preloaderPercent');
 
   function playHeroEntrance() {
     document.body.classList.remove('is-loading');
-
     if (!hasGSAP || prefersReduced) return;
 
     const tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
     tl.fromTo(
       '.hero__title .line-inner',
-      { yPercent: 115, opacity: 0 },
-      { yPercent: 0, opacity: 1, duration: 1.15, stagger: 0.12 }
-    )
-      .fromTo(
-        '.reveal-hero',
-        { y: 28, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.9, stagger: 0.1 },
-        '-=0.75'
-      )
-      .fromTo(
-        '.scroll-cue',
-        { opacity: 0, y: 12 },
-        { opacity: 1, y: 0, duration: 0.8 },
-        '-=0.4'
-      );
+      { yPercent: 112, opacity: 0 },
+      { yPercent: 0, opacity: 1, duration: 1.05, stagger: 0.1 }
+    ).fromTo(
+      '.reveal-hero',
+      { y: 24, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.85, stagger: 0.08 },
+      '-=0.7'
+    );
   }
 
-  function runPreloader() {
-    if (!preloader) {
-      playHeroEntrance();
-      return;
-    }
-
-    if (prefersReduced || !hasGSAP) {
-      preloader.style.display = 'none';
-      playHeroEntrance();
-      return;
-    }
-
-    const counter = { val: 0 };
+  if (preloader && hasGSAP && !prefersReduced) {
     const tl = gsap.timeline();
-
-    tl.to(counter, {
-      val: 100,
-      duration: 1.05,
-      ease: 'power3.inOut',
-      onUpdate: () => {
-        const p = Math.round(counter.val);
-        if (preloaderBar) preloaderBar.style.width = p + '%';
-        if (preloaderPercent) preloaderPercent.textContent = String(p).padStart(2, '0') + '%';
-      }
-    })
-      .to('.preloader__content', {
-        y: -24,
-        opacity: 0,
-        duration: 0.45,
-        ease: 'power2.in'
-      })
+    tl.to(preloaderBar, { width: '100%', duration: 0.65, ease: 'power3.inOut' })
+      .to('.preloader__content', { y: -14, opacity: 0, duration: 0.3, ease: 'power2.in' })
       .to(
         preloader,
         {
           yPercent: -100,
-          duration: 0.85,
+          duration: 0.65,
           ease: 'expo.inOut',
           onStart: () => playHeroEntrance(),
-          onComplete: () => {
-            preloader.style.display = 'none';
-          }
+          onComplete: () => { preloader.style.display = 'none'; }
         },
-        '-=0.18'
+        '-=0.12'
       );
+  } else {
+    if (preloader) preloader.style.display = 'none';
+    playHeroEntrance();
   }
 
-  runPreloader();
-
   /* ------------------------------------------------------------------------
-     3. HEADER SCROLL STATE & SCROLL PROGRESS BAR
+     3. HEADER SCROLL STATE, PROGRESS BAR & ACTIVE NAV
      ------------------------------------------------------------------------ */
   const header = document.getElementById('header');
   const progressBar = document.getElementById('scrollProgressBar');
@@ -155,21 +110,15 @@
   function updateScrollUI() {
     const scrollY = window.scrollY || window.pageYOffset;
     const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    const ratio = Math.min(1, Math.max(0, scrollY / maxScroll));
-
     if (progressBar) {
-      progressBar.style.width = (ratio * 100).toFixed(2) + '%';
+      progressBar.style.width = (Math.min(1, Math.max(0, scrollY / maxScroll)) * 100).toFixed(2) + '%';
     }
-
     if (header) {
-      header.classList.toggle('is-scrolled', scrollY > 40);
+      header.classList.toggle('is-scrolled', scrollY > 18);
     }
-
-    // Active nav highlight
     let currentId = '';
     for (const sec of sections) {
-      const top = sec.offsetTop - 220;
-      if (scrollY >= top) currentId = sec.id;
+      if (scrollY >= sec.offsetTop - 220) currentId = sec.id;
     }
     navLinks.forEach((link) => {
       link.classList.toggle('is-active', link.getAttribute('href') === '#' + currentId);
@@ -180,70 +129,33 @@
   updateScrollUI();
 
   /* ------------------------------------------------------------------------
-     4. CUSTOM CURSOR & MAGNETIC BUTTONS (DESKTOP POINTER)
+     4. 3D SCULPTURE TILT & MAGNETIC BUTTONS
      ------------------------------------------------------------------------ */
   const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-  const cursorDot = document.getElementById('cursorDot');
-  const cursorRing = document.getElementById('cursorRing');
-  const cursorLabel = document.getElementById('cursorLabel');
 
-  if (isFinePointer && !prefersReduced && cursorDot && cursorRing) {
-    document.body.classList.add('has-custom-cursor');
-
-    let cx = window.innerWidth / 2;
-    let cy = window.innerHeight / 2;
-    let rx = cx;
-    let ry = cy;
-    let cursorVisible = false;
-
-    window.addEventListener('pointermove', (e) => {
-      cx = e.clientX;
-      cy = e.clientY;
-      if (!cursorVisible) {
-        cursorVisible = true;
-        cursorDot.style.opacity = '1';
-        cursorRing.style.opacity = '1';
-      }
-    }, { passive: true });
-
-    document.addEventListener('mouseleave', () => {
-      cursorVisible = false;
-      cursorDot.style.opacity = '0';
-      cursorRing.style.opacity = '0';
-    });
-
-    function animateCursor() {
-      rx += (cx - rx) * 0.16;
-      ry += (cy - ry) * 0.16;
-      cursorDot.style.transform = `translate3d(${cx}px, ${cy}px, 0) translate(-50%, -50%)`;
-      cursorRing.style.transform = `translate3d(${rx}px, ${ry}px, 0) translate(-50%, -50%)`;
-      requestAnimationFrame(animateCursor);
+  if (isFinePointer && !prefersReduced) {
+    const sculpture = document.getElementById('heroSculpture');
+    if (sculpture) {
+      sculpture.addEventListener('pointermove', (e) => {
+        const rect = sculpture.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        sculpture.style.setProperty('--mx', x + 'px');
+        sculpture.style.setProperty('--my', y + 'px');
+        const rx = ((y / rect.height) - 0.5) * -7;
+        const ry = ((x / rect.width) - 0.5) * 7;
+        sculpture.style.transform = `perspective(1100px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-4px)`;
+      });
+      sculpture.addEventListener('pointerleave', () => {
+        sculpture.style.transform = '';
+      });
     }
-    requestAnimationFrame(animateCursor);
 
-    // Interactive hover targets
-    document.querySelectorAll('a, button, [data-cursor]').forEach((el) => {
-      el.addEventListener('mouseenter', () => {
-        const label = el.getAttribute('data-cursor');
-        if (label && cursorLabel) {
-          cursorLabel.textContent = label;
-          cursorRing.classList.add('is-labeled');
-          cursorRing.classList.remove('is-hover');
-        } else {
-          cursorRing.classList.add('is-hover');
-        }
-      });
-      el.addEventListener('mouseleave', () => {
-        cursorRing.classList.remove('is-hover', 'is-labeled');
-      });
-    });
-
-    // Magnetic button physics
     document.querySelectorAll('[data-magnetic]').forEach((btn) => {
       btn.addEventListener('pointermove', (e) => {
         const rect = btn.getBoundingClientRect();
-        const x = (e.clientX - rect.left - rect.width / 2) * 0.28;
-        const y = (e.clientY - rect.top - rect.height / 2) * 0.28;
+        const x = (e.clientX - rect.left - rect.width / 2) * 0.22;
+        const y = (e.clientY - rect.top - rect.height / 2) * 0.22;
         btn.style.transform = `translate3d(${x}px, ${y}px, 0)`;
       });
       btn.addEventListener('pointerleave', () => {
@@ -253,167 +165,87 @@
   }
 
   /* ------------------------------------------------------------------------
-     5. SPOTLIGHT GLOW & 3D TILT CARDS
+     5. INTERACTIVE SERVICE ROWS
      ------------------------------------------------------------------------ */
-  document.querySelectorAll('.spotlight-card').forEach((card) => {
-    card.addEventListener('pointermove', (e) => {
-      const rect = card.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-      card.style.setProperty('--mx', x + 'px');
-      card.style.setProperty('--my', y + 'px');
-
-      if (card.hasAttribute('data-tilt') && isFinePointer && !prefersReduced) {
-        const rx = ((y / rect.height) - 0.5) * -9;
-        const ry = ((x / rect.width) - 0.5) * 9;
-        card.style.transform = `perspective(1000px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-4px)`;
-      }
+  const svcRows = document.querySelectorAll('[data-svc-row]');
+  svcRows.forEach((row) => {
+    row.addEventListener('mouseenter', () => {
+      svcRows.forEach((r) => r.classList.remove('is-active'));
+      row.classList.add('is-active');
     });
+  });
 
-    card.addEventListener('pointerleave', () => {
-      if (card.hasAttribute('data-tilt')) {
-        card.style.transform = '';
-      }
+  document.querySelectorAll('[data-select-service]').forEach((link) => {
+    link.addEventListener('click', () => {
+      const svcVal = link.getAttribute('data-select-service');
+      const chips = document.querySelectorAll('#serviceChips .chip-btn');
+      chips.forEach((c) => {
+        if (c.getAttribute('data-value') === svcVal) {
+          c.classList.add('is-selected');
+        }
+      });
     });
   });
 
   /* ------------------------------------------------------------------------
-     6. REFINED KINETIC CAPABILITY STRIP (SMOOTH & HOVER-SLOW)
-     ------------------------------------------------------------------------ */
-  const marqueeTrack = document.getElementById('marqueeTrack1');
-  if (marqueeTrack && !prefersReduced) {
-    let offset = 0;
-    let isHovered = false;
-    const baseSpeed = 0.5;
-
-    marqueeTrack.addEventListener('mouseenter', () => { isHovered = true; });
-    marqueeTrack.addEventListener('mouseleave', () => { isHovered = false; });
-
-    function tickMarquee() {
-      const firstGroup = marqueeTrack.firstElementChild;
-      if (firstGroup) {
-        const groupWidth = firstGroup.offsetWidth;
-        const boost = Math.min(Math.abs(scrollVelocity) * 0.08, 3.2);
-        const dir = scrollVelocity < -0.5 ? -1 : 1;
-        const speed = isHovered ? 0.14 : (baseSpeed + boost);
-        offset += speed * dir;
-
-        if (offset >= groupWidth) offset -= groupWidth;
-        if (offset < 0) offset += groupWidth;
-
-        marqueeTrack.style.transform = `translate3d(${-offset}px, 0, 0)`;
-      }
-      scrollVelocity *= 0.92;
-      requestAnimationFrame(tickMarquee);
-    }
-    requestAnimationFrame(tickMarquee);
-  }
-
-  /* ------------------------------------------------------------------------
-     7. GSAP SCROLL ANIMATIONS (REVEALS, MANIFESTO, PARALLAX, PROCESS RAIL)
+     6. GSAP SCROLL ANIMATIONS
      ------------------------------------------------------------------------ */
   if (hasGSAP && hasScrollTrigger && !prefersReduced) {
-    // Generic reveal-up elements
     gsap.utils.toArray('.reveal-up').forEach((el) => {
       gsap.from(el, {
-        y: 36,
+        y: 30,
         opacity: 0,
-        duration: 0.9,
+        duration: 0.85,
         ease: 'expo.out',
-        scrollTrigger: {
-          trigger: el,
-          start: 'top 86%',
-          once: true
-        }
+        scrollTrigger: { trigger: el, start: 'top 88%', once: true }
       });
-    });
-
-    // Service cards stagger
-    gsap.from('.reveal-card', {
-      y: 48,
-      opacity: 0,
-      duration: 0.95,
-      stagger: 0.14,
-      ease: 'expo.out',
-      scrollTrigger: {
-        trigger: '.services-grid',
-        start: 'top 82%',
-        once: true
-      }
     });
 
     // Scroll-scrubbed manifesto word lighting
     const manifestoEl = document.getElementById('manifestoText');
     if (manifestoEl) {
-      const rawText = manifestoEl.textContent.trim();
-      const words = rawText.split(/\s+/);
+      const words = manifestoEl.textContent.trim().split(/\s+/);
       manifestoEl.innerHTML = words.map((w) => `<span class="word">${w}</span>`).join(' ');
       const wordEls = manifestoEl.querySelectorAll('.word');
 
       ScrollTrigger.create({
         trigger: manifestoEl,
-        start: 'top 82%',
-        end: 'bottom 45%',
+        start: 'top 84%',
+        end: 'bottom 48%',
         scrub: true,
         onUpdate: (self) => {
           const litCount = Math.round(self.progress * wordEls.length);
-          wordEls.forEach((w, idx) => {
-            w.classList.toggle('is-lit', idx < litCount);
-          });
+          wordEls.forEach((w, idx) => w.classList.toggle('is-lit', idx < litCount));
         }
       });
     }
 
-    // Layered Parallax in Approach visual stage
-    document.querySelectorAll('[data-parallax]').forEach((el) => {
-      const speed = parseFloat(el.getAttribute('data-parallax')) || 0.1;
-      gsap.to(el, {
-        y: () => speed * -320,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: '#approachStage',
-          start: 'top bottom',
-          end: 'bottom top',
-          scrub: true
-        }
-      });
-    });
-
-    // Process Timeline Rail Fill & Step Activation
-    const timeline = document.getElementById('processTimeline');
+    // Process progress bar & step highlight
+    const processWrap = document.getElementById('processTimeline');
     const railFill = document.getElementById('processRailFill');
-    const stepEls = document.querySelectorAll('.process-step');
+    const stepCards = document.querySelectorAll('.process-card');
 
-    if (timeline && railFill) {
-      gsap.to(railFill, {
-        height: '100%',
-        ease: 'none',
-        scrollTrigger: {
-          trigger: timeline,
-          start: 'top 70%',
-          end: 'bottom 60%',
-          scrub: true
+    if (processWrap && railFill) {
+      ScrollTrigger.create({
+        trigger: processWrap,
+        start: 'top 78%',
+        end: 'bottom 55%',
+        scrub: true,
+        onUpdate: (self) => {
+          railFill.style.width = (self.progress * 100).toFixed(1) + '%';
+          const activeIdx = Math.min(stepCards.length - 1, Math.floor(self.progress * stepCards.length));
+          stepCards.forEach((card, idx) => card.classList.toggle('is-active', idx <= activeIdx));
         }
-      });
-
-      stepEls.forEach((step) => {
-        ScrollTrigger.create({
-          trigger: step,
-          start: 'top 70%',
-          onEnter: () => step.classList.add('is-active'),
-          onLeaveBack: () => step.classList.remove('is-active')
-        });
       });
     }
   } else {
-    // Fallback without GSAP
-    document.querySelectorAll('.process-step').forEach((s) => s.classList.add('is-active'));
+    document.querySelectorAll('.process-card').forEach((s) => s.classList.add('is-active'));
     const railFill = document.getElementById('processRailFill');
-    if (railFill) railFill.style.height = '100%';
+    if (railFill) railFill.style.width = '100%';
   }
 
   /* ------------------------------------------------------------------------
-     8. INTERACTIVE PARTNER ROLE TABS + DIRECT CONTACT PREFILL
+     7. PARTNER TABS + DIRECT CONTACT PREFILL
      ------------------------------------------------------------------------ */
   const partnerTabs = document.querySelectorAll('.partner-tab');
   const partnerCards = document.querySelectorAll('[data-partner-card]');
@@ -432,29 +264,26 @@
   partnerTabs.forEach((tab) => {
     tab.addEventListener('click', () => activatePartner(tab.getAttribute('data-partner')));
   });
-
   partnerCards.forEach((card) => {
     card.addEventListener('mouseenter', () => activatePartner(card.getAttribute('data-partner-card')));
   });
 
-  // Clicking "브랜드/셀러/공급사 상황으로 문의하기" scrolls to form & selects role chip
   document.querySelectorAll('[data-select-role]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const roleVal = btn.getAttribute('data-select-role');
-      const roleChips = document.querySelectorAll('#roleChips .chip-btn');
-      roleChips.forEach((c) => {
+      document.querySelectorAll('#roleChips .chip-btn').forEach((c) => {
         c.classList.toggle('is-selected', c.getAttribute('data-value') === roleVal);
       });
       scrollToTarget('#contact');
       setTimeout(() => {
         const nameInput = document.getElementById('clientName');
         if (nameInput) nameInput.focus();
-      }, 900);
+      }, 850);
     });
   });
 
   /* ------------------------------------------------------------------------
-     9. FAQ SMOOTH ACCORDION
+     8. FAQ ACCORDION
      ------------------------------------------------------------------------ */
   const faqItems = document.querySelectorAll('.faq-item');
   faqItems.forEach((item) => {
@@ -475,7 +304,7 @@
   });
 
   /* ------------------------------------------------------------------------
-     10. INTERACTIVE CONTACT FORM + CONFETTI BURST
+     9. CONTACT FORM (FORMSUBMIT AJAX → sesses66@hanmail.net)
      ------------------------------------------------------------------------ */
   const roleChipsContainer = document.getElementById('roleChips');
   const serviceChipsContainer = document.getElementById('serviceChips');
@@ -506,36 +335,25 @@
     const rect = originEl.getBoundingClientRect();
     const cx = rect.left + rect.width / 2;
     const cy = rect.top + rect.height / 2;
-    const colors = ['#94d2fb', '#92a0f9', '#b080f6', '#f492e7', '#ffb3d8'];
+    const colors = ['#60a5fa', '#8b5cf6', '#4d248c', '#e879c5', '#94d2fb'];
 
-    for (let i = 0; i < 28; i++) {
+    for (let i = 0; i < 24; i++) {
       const dot = document.createElement('span');
-      const angle = (Math.PI * 2 * i) / 28 + (Math.random() - 0.5) * 0.3;
-      const dist = 70 + Math.random() * 110;
-      const size = 5 + Math.random() * 6;
+      const angle = (Math.PI * 2 * i) / 24 + (Math.random() - 0.5) * 0.3;
+      const dist = 64 + Math.random() * 100;
+      const size = 5 + Math.random() * 5;
       dot.style.cssText = `
-        position: fixed;
-        left: ${cx}px;
-        top: ${cy}px;
-        width: ${size}px;
-        height: ${size}px;
-        border-radius: 50%;
-        background: ${colors[i % colors.length]};
-        pointer-events: none;
-        z-index: 9999;
-        box-shadow: 0 0 12px ${colors[i % colors.length]};
+        position: fixed; left: ${cx}px; top: ${cy}px;
+        width: ${size}px; height: ${size}px; border-radius: 50%;
+        background: ${colors[i % colors.length]}; pointer-events: none; z-index: 9999;
       `;
       document.body.appendChild(dot);
-
-      const dx = Math.cos(angle) * dist;
-      const dy = Math.sin(angle) * dist;
-
       dot.animate(
         [
           { transform: 'translate(-50%, -50%) scale(1)', opacity: 1 },
-          { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(0)`, opacity: 0 }
+          { transform: `translate(calc(-50% + ${Math.cos(angle) * dist}px), calc(-50% + ${Math.sin(angle) * dist}px)) scale(0)`, opacity: 0 }
         ],
-        { duration: 850 + Math.random() * 300, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' }
+        { duration: 800 + Math.random() * 250, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' }
       ).onfinish = () => dot.remove();
     }
   }
@@ -575,10 +393,7 @@
       try {
         const res = await fetch('https://formsubmit.co/ajax/sesses66@hanmail.net', {
           method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Accept': 'application/json'
-          },
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
           body: JSON.stringify({
             _subject: `[U-VIBE 문의] ${selectedRole} - ${nameEl.value.trim()}`,
             _template: 'table',
@@ -590,12 +405,11 @@
           })
         });
 
-        if (!res.ok) throw new Error('FormSubmit response error');
+        if (!res.ok) throw new Error('FormSubmit error');
 
         if (formSuccessSummary) {
           formSuccessSummary.textContent = `[${selectedRole}] ${nameEl.value.trim()}님의 문의(${selectedServices || '일반 상담'})가 sesses66@hanmail.net으로 전송되었습니다. 확인 후 빠르게 회신드리겠습니다.`;
         }
-
         if (formSuccess) {
           formSuccess.classList.add('is-visible');
           spawnCelebrationParticles(formSuccess);
@@ -617,7 +431,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     11. MOBILE MENU
+     10. MOBILE MENU
      ------------------------------------------------------------------------ */
   const menuToggle = document.getElementById('menuToggle');
   const mobileMenu = document.getElementById('mobileMenu');
