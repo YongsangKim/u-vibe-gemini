@@ -104,17 +104,28 @@
      ------------------------------------------------------------------------ */
   const header = document.getElementById('header');
   const progressBar = document.getElementById('scrollProgressBar');
+  const floatingTop = document.getElementById('floatingTop');
+  const floatingTopRing = document.getElementById('floatingTopRing');
   const navLinks = document.querySelectorAll('.nav__link');
   const sections = [...document.querySelectorAll('main section[id]')];
+  const RING_CIRCUMFERENCE = 2 * Math.PI * 21; // ~131.95
 
   function updateScrollUI() {
     const scrollY = window.scrollY || window.pageYOffset;
     const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const ratio = Math.min(1, Math.max(0, scrollY / maxScroll));
+
     if (progressBar) {
-      progressBar.style.width = (Math.min(1, Math.max(0, scrollY / maxScroll)) * 100).toFixed(2) + '%';
+      progressBar.style.width = (ratio * 100).toFixed(2) + '%';
+    }
+    if (floatingTop) {
+      floatingTop.classList.toggle('is-visible', scrollY > 360);
+    }
+    if (floatingTopRing) {
+      floatingTopRing.style.strokeDashoffset = (RING_CIRCUMFERENCE * (1 - ratio)).toFixed(2);
     }
     if (header) {
-      header.classList.toggle('is-scrolled', scrollY > 18);
+      header.classList.toggle('is-scrolled', scrollY > 80);
     }
     let currentId = '';
     for (const sec of sections) {
@@ -125,78 +136,146 @@
     });
   }
 
+  if (floatingTop) {
+    floatingTop.addEventListener('click', () => scrollToTarget('#hero'));
+  }
+
+  // Show header CTA only after hero CTA scrolls out of view
+  const heroCtaEl = document.getElementById('heroCta');
+  if (header && heroCtaEl && 'IntersectionObserver' in window) {
+    const ctaObserver = new IntersectionObserver(
+      (entries) => {
+        header.classList.toggle('show-cta', !entries[0].isIntersecting);
+      },
+      { threshold: 0.05, rootMargin: '-76px 0px 0px 0px' }
+    );
+    ctaObserver.observe(heroCtaEl);
+  }
+
   window.addEventListener('scroll', updateScrollUI, { passive: true });
   updateScrollUI();
 
   /* ------------------------------------------------------------------------
-     4. LIVE HERO INTERACTIVE SHOWCASE + 3D TILT & MAGNETIC BUTTONS
+     4. NATIVE STICKY SCROLL STACK (DESKTOP) + TAB SWITCHER (MOBILE)
      ------------------------------------------------------------------------ */
-  const heroShowcase = document.getElementById('heroShowcase');
-  const sbTabs = document.querySelectorAll('[data-sb-tab]');
-  const sbPanels = document.querySelectorAll('[data-sb-panel]');
+  const caseTrack = document.getElementById('caseScrollTrack');
+  const caseStage = document.getElementById('caseStage');
+  const caseTabs = document.querySelectorAll('[data-case-tab]');
+  const caseShots = document.querySelectorAll('[data-case-shot]');
+  const caseLabel = document.getElementById('caseViewerLabel');
+  const caseLabels = [
+    '01 / 03 · EDUCATION & ACCESSIBILITY',
+    '02 / 03 · GAME & BRAND LAUNCH',
+    '03 / 03 · KWCAG ACCESSIBILITY MARK'
+  ];
 
-  if (sbTabs.length && sbPanels.length) {
-    let sbIndex = 0;
-    let sbTimer = null;
+  let activeCaseIdx = 0;
 
-    function showShowcaseTab(idx) {
-      sbIndex = idx;
-      sbTabs.forEach((t, i) => {
-        const active = i === idx;
-        t.classList.toggle('is-active', active);
-        t.setAttribute('aria-selected', String(active));
-      });
-      sbPanels.forEach((p, i) => p.classList.toggle('is-active', i === idx));
-    }
-
-    sbTabs.forEach((tab, i) => {
-      tab.addEventListener('click', () => {
-        showShowcaseTab(i);
-        if (sbTimer) { clearInterval(sbTimer); sbTimer = null; }
-      });
+  function setActiveCaseTab(idx) {
+    if (idx === activeCaseIdx) return;
+    activeCaseIdx = idx;
+    caseTabs.forEach((t, i) => {
+      const active = i === idx;
+      t.classList.toggle('is-active', active);
+      t.setAttribute('aria-selected', String(active));
     });
+    if (caseLabel && caseLabels[idx]) caseLabel.textContent = caseLabels[idx];
+  }
 
-    if (!prefersReduced) {
-      sbTimer = setInterval(() => {
-        showShowcaseTab((sbIndex + 1) % sbTabs.length);
-      }, 4200);
-      if (heroShowcase) {
-        heroShowcase.addEventListener('mouseenter', () => {
-          if (sbTimer) { clearInterval(sbTimer); sbTimer = null; }
+  if (caseTrack && caseStage && caseTabs.length && caseShots.length) {
+    const isDesktopSticky = window.matchMedia('(min-width: 1081px)').matches;
+
+    if (hasGSAP && hasScrollTrigger && !prefersReduced && isDesktopSticky) {
+      // Base shot 0 visible, shots 1 & 2 tucked below waiting to glide up smoothly
+      caseShots.forEach((shot, i) => {
+        gsap.set(shot, {
+          zIndex: i + 1,
+          yPercent: i === 0 ? 0 : 102,
+          scale: 1,
+          opacity: 1
         });
-      }
+      });
+
+      const stackTl = gsap.timeline({
+        scrollTrigger: {
+          trigger: caseTrack,
+          start: 'top 96px',
+          end: 'bottom bottom',
+          scrub: 0.4,
+          onUpdate: (self) => {
+            const p = self.progress;
+            const idx = p < 0.36 ? 0 : p < 0.76 ? 1 : 2;
+            setActiveCaseTab(idx);
+          }
+        }
+      });
+
+      stackTl
+        // Generous hold on Shot 01 so visitor views it clearly before Shot 02 starts rising
+        .to({}, { duration: 0.65 })
+        // Transition 01 -> 02
+        .to(caseShots[0], { scale: 0.94, opacity: 0.45, duration: 0.85, ease: 'none' }, 'step1')
+        .to(caseShots[1], { yPercent: 0, duration: 0.85, ease: 'none' }, 'step1')
+        // Comfortable hold on Shot 02
+        .to({}, { duration: 0.45 })
+        // Transition 02 -> 03
+        .to(caseShots[1], { scale: 0.94, opacity: 0.45, duration: 0.85, ease: 'none' }, 'step2')
+        .to(caseShots[2], { yPercent: 0, duration: 0.85, ease: 'none' }, 'step2')
+        // Final settle hold on Shot 03
+        .to({}, { duration: 0.25 });
+
+      const st = stackTl.scrollTrigger;
+
+      // Clicking any tab smoothly scrolls to that project's exact progress
+      caseTabs.forEach((tab, idx) => {
+        tab.addEventListener('click', () => {
+          const targets = [0.05, 0.56, 0.96];
+          const destY = st.start + (st.end - st.start) * targets[idx];
+          if (lenis) lenis.scrollTo(destY, { duration: 0.85 });
+          else window.scrollTo({ top: destY, behavior: 'smooth' });
+        });
+      });
+    } else {
+      // Mobile / reduced-motion: clean clickable tab switching
+      caseTabs.forEach((tab, idx) => {
+        tab.addEventListener('click', () => {
+          setActiveCaseTab(idx);
+          caseShots.forEach((s, i) => s.classList.toggle('is-active', i === idx));
+        });
+      });
     }
   }
 
-  const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-
-  if (isFinePointer && !prefersReduced) {
-    if (heroShowcase) {
-      heroShowcase.addEventListener('pointermove', (e) => {
-        const rect = heroShowcase.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-        const rx = ((y / rect.height) - 0.5) * -5;
-        const ry = ((x / rect.width) - 0.5) * 5;
-        heroShowcase.style.transform = `perspective(1100px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-3px)`;
+  const compareBtns = document.querySelectorAll('[data-compare]');
+  const comparePanels = document.querySelectorAll('[data-compare-panel]');
+  compareBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const mode = btn.getAttribute('data-compare');
+      compareBtns.forEach((b) => {
+        const active = b.getAttribute('data-compare') === mode;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-selected', String(active));
       });
-      heroShowcase.addEventListener('pointerleave', () => {
-        heroShowcase.style.transform = '';
-      });
-    }
-
-    document.querySelectorAll('[data-magnetic]').forEach((btn) => {
-      btn.addEventListener('pointermove', (e) => {
-        const rect = btn.getBoundingClientRect();
-        const x = (e.clientX - rect.left - rect.width / 2) * 0.22;
-        const y = (e.clientY - rect.top - rect.height / 2) * 0.22;
-        btn.style.transform = `translate3d(${x}px, ${y}px, 0)`;
-      });
-      btn.addEventListener('pointerleave', () => {
-        btn.style.transform = 'translate3d(0, 0, 0)';
+      comparePanels.forEach((p) => {
+        p.classList.toggle('is-active', p.getAttribute('data-compare-panel') === mode);
       });
     });
-  }
+  });
+
+  // Cursor-origin iridescent circle fill coordinates (--x, --y, --d) for all .btn
+  document.querySelectorAll('.btn').forEach((btn) => {
+    const updateOrigin = (e) => {
+      const rect = btn.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      const d = Math.hypot(Math.max(x, rect.width - x), Math.max(y, rect.height - y)) * 2.15;
+      btn.style.setProperty('--x', x + 'px');
+      btn.style.setProperty('--y', y + 'px');
+      btn.style.setProperty('--d', d + 'px');
+    };
+    btn.addEventListener('pointerenter', updateOrigin);
+    btn.addEventListener('pointermove', updateOrigin);
+  });
 
   /* ------------------------------------------------------------------------
      5. INTERACTIVE SERVICE ROWS
@@ -346,6 +425,16 @@
   const formSuccess = document.getElementById('formSuccess');
   const formSuccessSummary = document.getElementById('formSuccessSummary');
   const formResetBtn = document.getElementById('formResetBtn');
+  const planPreviewText = document.getElementById('planPreviewText');
+
+  function updatePlanPreview() {
+    if (!planPreviewText) return;
+    const role = roleChipsContainer?.querySelector('.chip-btn.is-selected')?.getAttribute('data-value') || '브랜드 오너 · 창업자';
+    const svcs = [...(serviceChipsContainer?.querySelectorAll('.chip-btn.is-selected') || [])]
+      .map((b) => b.getAttribute('data-value'));
+    const svcSummary = svcs.length ? svcs.join(' + ') : '현황 진단 및 맞춤 범위 제안';
+    planPreviewText.innerHTML = `<strong>${role}</strong> — <b>${svcSummary}</b> 중심으로 문제·범위·일정·비용을 정리한 제안서부터 시작합니다.`;
+  }
 
   if (roleChipsContainer) {
     roleChipsContainer.addEventListener('click', (e) => {
@@ -353,6 +442,7 @@
       if (!btn) return;
       roleChipsContainer.querySelectorAll('.chip-btn').forEach((b) => b.classList.remove('is-selected'));
       btn.classList.add('is-selected');
+      updatePlanPreview();
     });
   }
 
@@ -361,8 +451,10 @@
       const btn = e.target.closest('.chip-btn');
       if (!btn) return;
       btn.classList.toggle('is-selected');
+      updatePlanPreview();
     });
   }
+  updatePlanPreview();
 
   function spawnCelebrationParticles(originEl) {
     if (prefersReduced) return;

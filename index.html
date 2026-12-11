@@ -31,8 +31,7 @@
   <div class="preloader" id="preloader" aria-hidden="true">
     <div class="preloader__content">
       <div class="preloader__logo">
-        <img src="assets/logo-mark.svg" alt="" width="56" height="31" />
-        <img src="assets/logo-wordmark.svg" alt="U-VIBE" class="preloader__wordmark" />
+        <img src="assets/logo-mark.svg" alt="U-VIBE" width="64" height="35" />
       </div>
       <div class="preloader__bar-wrap">
         <div class="preloader__bar" id="preloaderBar"></div>
@@ -40,26 +39,25 @@
     </div>
   </div>
 
-  <!-- Clean Sticky Light Header -->
+  <!-- Clean Floating Glass Header (Symbol-Only Brand + Glass Pill Nav) -->
   <header class="header" id="header">
     <div class="container header__inner">
-      <a href="#hero" class="brand-logo" aria-label="U-VIBE 홈">
-        <img src="assets/logo-mark.svg" alt="" class="brand-logo__mark" />
-        <img src="assets/logo-wordmark.svg" alt="U-VIBE" class="brand-logo__wordmark" />
+      <a href="#hero" class="brand-logo brand-logo--symbol" aria-label="U-VIBE 홈">
+        <img src="assets/logo-mark.svg" alt="U-VIBE" class="brand-logo__mark" />
       </a>
 
       <nav class="nav" aria-label="주요 메뉴">
         <a href="#services" class="nav__link">서비스</a>
+        <a href="#references" class="nav__link">레퍼런스</a>
         <a href="#approach" class="nav__link">회사 소개</a>
         <a href="#process" class="nav__link">진행 방식</a>
-        <a href="#partners" class="nav__link">협업 대상</a>
         <a href="#faq" class="nav__link">자주 묻는 질문</a>
       </nav>
 
       <div class="header__actions">
-        <a href="#contact" class="btn btn--primary btn--sm magnetic" data-magnetic>
+        <a href="#contact" class="btn btn--primary btn--sm header__cta" data-magnetic>
           <span>프로젝트 문의</span>
-          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 12.5L12.5 3.5M12.5 3.5H5.5M12.5 3.5V10.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="btn__arr" aria-hidden="true">→</span>
         </a>
         <button class="menu-toggle" id="menuToggle" aria-label="메뉴 열기" aria-expanded="false">
           <span></span>
@@ -75,9 +73,9 @@
       <div class="mobile-menu__eyebrow">NAVIGATION</div>
       <nav class="mobile-menu__nav">
         <a href="#services" class="mobile-menu__link"><span>01</span>서비스</a>
-        <a href="#approach" class="mobile-menu__link"><span>02</span>회사 소개</a>
-        <a href="#process" class="mobile-menu__link"><span>03</span>진행 방식</a>
-        <a href="#partners" class="mobile-menu__link"><span>04</span>협업 대상</a>
+        <a href="#references" class="mobile-menu__link"><span>02</span>레퍼런스</a>
+        <a href="#approach" class="mobile-menu__link"><span>03</span>회사 소개</a>
+        <a href="#process" class="mobile-menu__link"><span>04</span>진행 방식</a>
         <a href="#faq" class="mobile-menu__link"><span>05</span>자주 묻는 질문</a>
         <a href="#contact" class="mobile-menu__link mobile-menu__link--cta"><span>06</span>프로젝트 문의</a>
       </nav>
@@ -89,198 +87,34 @@
   </div>
 
   <main id="main">
-    <!-- ==================== 01. SPLIT LIGHT HERO ==================== -->
+    <!-- ==================== 01. FULL-VIEWPORT MOTION HERO ==================== -->
     <section class="hero" id="hero">
-      <div class="hero__aura" aria-hidden="true"></div>
-      <div class="container hero__grid">
-        <div class="hero__copy">
-          <div class="hero__kicker reveal-hero">
-            <span class="kicker-dot"></span>
-            <span>U-VIBE · DIGITAL × COMMERCE PARTNER</span>
-          </div>
+      <canvas class="hero__canvas" id="heroMotionCanvas" aria-hidden="true"></canvas>
+      <div class="hero__veil" aria-hidden="true"></div>
 
-          <h1 class="hero__title">
-            <span class="line-mask"><span class="line-inner">좋은 상품이</span></span>
-            <span class="line-mask"><span class="line-inner">더 나은 시장에</span></span>
-            <span class="line-mask"><span class="line-inner">닿도록 <em class="text-accent">연결합니다</em></span></span>
-          </h1>
+      <div class="container hero__center">
+        <h1 class="hero__title">
+          <span class="line-mask"><span class="line-inner">디지털과 커머스를 연결하는</span></span>
+          <span class="line-mask"><span class="line-inner"><em class="text-accent">크리에이티브</em> 파트너</span></span>
+        </h1>
 
-          <p class="hero__desc reveal-hero">
-            웹사이트 제작부터 공동구매·유통 연결, 브랜드와 셀러의 협업까지.
-            디지털과 커머스를 하나의 흐름으로 설계하는 크리에이티브 파트너입니다.
-          </p>
-
-          <div class="hero__cta reveal-hero">
-            <a href="#contact" class="btn btn--primary btn--lg magnetic" data-magnetic>
-              <span>프로젝트 문의</span>
-              <svg width="17" height="17" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3.75 14.25L14.25 3.75M14.25 3.75H6.25M14.25 3.75V11.75" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </a>
-            <a href="#services" class="btn btn--outline btn--lg magnetic" data-magnetic>
-              <span>서비스 보기</span>
-              <svg width="17" height="17" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M9 3.75V14.25M9 14.25L13.5 9.75M9 14.25L4.5 9.75" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </a>
-          </div>
-
-          <div class="hero__metrics reveal-hero">
-            <div class="metric">
-              <strong>ONE TEAM</strong>
-              <span>기획 · 제작 · 유통 통합 실행</span>
-            </div>
-            <div class="metric">
-              <strong>4 STEPS</strong>
-              <span>진단부터 런칭·운영까지</span>
-            </div>
-            <div class="metric">
-              <strong>CONNECT</strong>
-              <span>브랜드 · 셀러 · 공급사 매칭</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Right: Live Interactive UI Showcase (Toss / Stripe Style) -->
-        <div class="hero__visual reveal-hero">
-          <div class="showcase-board" id="heroShowcase" data-tilt>
-            <!-- Top Interactive Window Header -->
-            <div class="sb-header">
-              <div class="sb-dots" aria-hidden="true">
-                <span></span><span></span><span></span>
-              </div>
-              <div class="sb-tabs" role="tablist" aria-label="U-VIBE 라이브 프리뷰">
-                <button type="button" class="sb-tab is-active" role="tab" aria-selected="true" data-sb-tab="0">웹사이트</button>
-                <button type="button" class="sb-tab" role="tab" aria-selected="false" data-sb-tab="1">유통·공구</button>
-                <button type="button" class="sb-tab" role="tab" aria-selected="false" data-sb-tab="2">파트너 매칭</button>
-              </div>
-              <span class="sb-live"><i class="sb-live__dot"></i>LIVE</span>
-            </div>
-
-            <!-- Stage Panels -->
-            <div class="sb-stage">
-              <!-- Panel 0: Website & Publishing -->
-              <div class="sb-panel is-active" data-sb-panel="0">
-                <div class="sb-browser">
-                  <div class="sb-browser__url">
-                    <span class="sb-lock"></span>
-                    <span>brand-store.uvibe.kr</span>
-                    <span class="sb-status-pill">런칭 완료</span>
-                  </div>
-                  <div class="sb-browser__hero">
-                    <div class="sb-browser__copy">
-                      <span class="sb-mini-tag">BRAND WEBSITE</span>
-                      <strong>브랜드 첫인상부터<br />문의 전환까지 설계</strong>
-                      <div class="sb-mini-btns">
-                        <span class="sb-mini-btn sb-mini-btn--dark">프로젝트 문의</span>
-                        <span class="sb-mini-btn">카탈로그</span>
-                      </div>
-                    </div>
-                    <div class="sb-browser__card">
-                      <span class="sb-kpi-label">문의 전환율</span>
-                      <strong class="sb-kpi-val">+184%</strong>
-                      <div class="sb-mini-bars" aria-hidden="true">
-                        <i style="height:36%"></i>
-                        <i style="height:54%"></i>
-                        <i style="height:48%"></i>
-                        <i style="height:78%"></i>
-                        <i class="is-peak" style="height:100%"></i>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="sb-foot-metrics">
-                  <div class="sb-metric-chip">
-                    <span class="sb-check">✓</span>
-                    <div><b>반응형 퍼블리싱</b><small>PC · 모바일 최적화</small></div>
-                  </div>
-                  <div class="sb-metric-chip">
-                    <span class="sb-check">✓</span>
-                    <div><b>전환 UX 구조</b><small>문의 동선 설계</small></div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Panel 1: Commerce & Group Buying -->
-              <div class="sb-panel" data-sb-panel="1">
-                <div class="sb-chart-card">
-                  <div class="sb-chart-card__head">
-                    <div>
-                      <span class="sb-mini-tag">COMMERCE FLOW</span>
-                      <strong>공동구매 · 유통 채널 현황</strong>
-                    </div>
-                    <span class="sb-trend-badge">▲ 채널 확장</span>
-                  </div>
-                  <svg class="sb-chart-svg" viewBox="0 0 360 110" fill="none" aria-hidden="true">
-                    <defs>
-                      <linearGradient id="sbAreaGrad" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stop-color="#7c3aed" stop-opacity="0.22"/>
-                        <stop offset="100%" stop-color="#7c3aed" stop-opacity="0"/>
-                      </linearGradient>
-                      <linearGradient id="sbLineGrad" x1="0" y1="0" x2="1" y2="0">
-                        <stop offset="0%" stop-color="#60a5fa"/>
-                        <stop offset="55%" stop-color="#4d248c"/>
-                        <stop offset="100%" stop-color="#e879c5"/>
-                      </linearGradient>
-                    </defs>
-                    <path d="M 8 92 C 58 88, 76 68, 122 64 C 170 60, 196 38, 248 32 C 292 27, 322 14, 352 10 L 352 106 L 8 106 Z" fill="url(#sbAreaGrad)"/>
-                    <path class="sb-chart-line" d="M 8 92 C 58 88, 76 68, 122 64 C 170 60, 196 38, 248 32 C 292 27, 322 14, 352 10" stroke="url(#sbLineGrad)" stroke-width="3" stroke-linecap="round"/>
-                    <circle cx="248" cy="32" r="4.5" fill="#4d248c" stroke="#fff" stroke-width="2"/>
-                    <circle cx="352" cy="10" r="5.5" fill="#e879c5" stroke="#fff" stroke-width="2"/>
-                  </svg>
-                </div>
-
-                <div class="sb-progress-list">
-                  <div class="sb-prog-item">
-                    <div class="sb-prog-item__top"><span>판매 단위 · 공동구매 기획</span><b>세팅 완료</b></div>
-                    <div class="sb-prog-track"><i style="width: 100%"></i></div>
-                  </div>
-                  <div class="sb-prog-item">
-                    <div class="sb-prog-item__top"><span>벤더 · 유통 채널 연결</span><b>진행 중</b></div>
-                    <div class="sb-prog-track"><i style="width: 84%"></i></div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Panel 2: Partner Matching -->
-              <div class="sb-panel" data-sb-panel="2">
-                <div class="sb-match-list">
-                  <div class="sb-match-item">
-                    <span class="sb-avatar sb-avatar--sky">B</span>
-                    <div class="sb-match-item__info">
-                      <strong>라이프스타일 브랜드 <em>⇄</em> 커머스 셀러</strong>
-                      <span>공동구매 일정 · 판매 조건 확정</span>
-                    </div>
-                    <span class="sb-pill-ok">매칭 완료</span>
-                  </div>
-                  <div class="sb-match-item">
-                    <span class="sb-avatar sb-avatar--violet">S</span>
-                    <div class="sb-match-item__info">
-                      <strong>제조 · 도매 공급사 <em>⇄</em> 유통 벤더</strong>
-                      <span>납품 단가 · 채널 입점 정리</span>
-                    </div>
-                    <span class="sb-pill-ok">계약 진행</span>
-                  </div>
-                  <div class="sb-match-item">
-                    <span class="sb-avatar sb-avatar--pink">U</span>
-                    <div class="sb-match-item__info">
-                      <strong>신규 창업 브랜드 <em>⇄</em> 공식몰 · 판로</strong>
-                      <span>사이트 제작 + 초기 유통 동시 세팅</span>
-                    </div>
-                    <span class="sb-pill-live">원팀 운영</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Bottom Integrated Flow Bar -->
-            <div class="sculpture-card__bar">
-              <div class="sculpture-card__flow">
-                <span class="flow-dot"></span>
-                <strong>브랜드 <em>⇄</em> 셀러 <em>⇄</em> 공급사</strong>
-              </div>
-              <span class="sculpture-card__tag">기획 → 제작 → 유통</span>
-            </div>
-          </div>
+        <div class="hero__cta reveal-hero" id="heroCta">
+          <a href="#contact" class="btn btn--primary btn--lg" data-magnetic>
+            <span>프로젝트 문의</span>
+            <span class="btn__arr" aria-hidden="true">→</span>
+          </a>
+          <a href="https://kmong.com/@%EA%BF%80%EC%83%81" target="_blank" rel="noopener noreferrer" class="btn btn--outline btn--lg" data-magnetic>
+            <span>크몽에서 보기</span>
+            <span class="btn__arr" aria-hidden="true">↗</span>
+          </a>
         </div>
       </div>
+
+      <a href="#services" class="hero-scroll" aria-label="아래로 스크롤">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M8 3.5v9M4.5 9l3.5 3.5L11.5 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </a>
     </section>
 
     <!-- ==================== 02. SERVICES (INTERACTIVE ROW LIST) ==================== -->
@@ -292,72 +126,81 @@
             <h2 class="section-title reveal-up">세 가지 일을 <span class="text-accent">하나의 흐름</span>으로</h2>
           </div>
           <p class="section-desc reveal-up">
-            만드는 일과 파는 일을 나누지 않습니다. 브랜드가 시장에 닿기까지 필요한 작업을 같은 방향으로 설계합니다.
+            만드는 일과 연결하는 일을 나누지 않습니다. 브랜드가 시장에 닿기까지 필요한 웹 제작과 중개를 같은 방향으로 설계합니다.
           </p>
         </div>
 
         <div class="svc-list" id="svcList">
-          <article class="svc-row is-active reveal-up" data-svc-row>
-            <span class="svc-row__num">01</span>
-            <div class="svc-row__main">
+          <article class="svc-row reveal-up" data-svc-row>
+            <div class="svc-row__top">
+              <div class="svc-row__icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="16" rx="3" />
+                  <path d="M3 9h18" />
+                  <path d="M9 14l-2 2 2 2" />
+                  <path d="M15 14l2 2-2 2" />
+                  <path d="M12.5 13.5l-1 5" />
+                </svg>
+              </div>
               <span class="svc-row__en">WEBSITE</span>
-              <h3 class="svc-row__title">웹사이트 제작 · 퍼블리싱</h3>
             </div>
-            <div class="svc-row__body">
-              <p class="svc-row__desc">
-                브랜드의 첫 접점이 되는 사이트를 기획부터 퍼블리싱까지 만듭니다. 보기 좋은 페이지를 넘어, 무엇을 보여주고 어디서 문의가 오게 할지까지 설계합니다.
-              </p>
-              <div class="svc-row__chips">
-                <span>브랜드 사이트</span>
-                <span>인터랙티브 퍼블리싱</span>
-                <span>문의 전환 UX</span>
-              </div>
+            <h3 class="svc-row__title">웹사이트 제작 · 퍼블리싱</h3>
+            <p class="svc-row__desc">
+              브랜드의 첫 접점이 되는 사이트를 기획부터 퍼블리싱까지 만듭니다. 보기 좋은 페이지를 넘어, 무엇을 보여주고 어디서 문의가 오게 할지까지 설계합니다.
+            </p>
+            <div class="svc-row__chips">
+              <span>기획 · UI 설계</span>
+              <span>반응형 퍼블리싱</span>
+              <span>웹접근성</span>
+              <span>유지보수</span>
             </div>
-            <a href="#contact" class="svc-row__arrow" aria-label="웹사이트 제작 문의하기" data-select-service="웹사이트 제작·퍼블리싱">
-              <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M4.5 13.5L13.5 4.5M13.5 4.5H6.5M13.5 4.5V11.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </a>
           </article>
 
           <article class="svc-row reveal-up" data-svc-row>
-            <span class="svc-row__num">02</span>
-            <div class="svc-row__main">
+            <div class="svc-row__top">
+              <div class="svc-row__icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="6" cy="12" r="3" />
+                  <circle cx="18" cy="6" r="3" />
+                  <circle cx="18" cy="18" r="3" />
+                  <path d="M8.7 10.7l6.6-3.4" />
+                  <path d="M8.7 13.3l6.6 3.4" />
+                </svg>
+              </div>
               <span class="svc-row__en">COMMERCE</span>
-              <h3 class="svc-row__title">공동구매 · 벤더 · 유통 연결</h3>
             </div>
-            <div class="svc-row__body">
-              <p class="svc-row__desc">
-                상품은 있는데 판로가 없거나, 채널은 있어도 잘 팔리지 않는 경우에 붙습니다. 판매 단위와 채널을 정하고 공동구매와 유통 연결까지 함께 갑니다.
-              </p>
-              <div class="svc-row__chips">
-                <span>공동구매 기획</span>
-                <span>벤더 · 유통 채널</span>
-                <span>판매 구조 세팅</span>
-              </div>
+            <h3 class="svc-row__title">공동구매 중개 · 벤더 · 유통 연결</h3>
+            <p class="svc-row__desc">
+              좋은 상품은 있는데 판로 연결이 막막하거나 적합한 셀러·벤더를 찾기 어려울 때 붙습니다. 상품에 맞는 공구 조건을 정리하고 적합한 셀러·유통 채널로 중개합니다.
+            </p>
+            <div class="svc-row__chips">
+              <span>공구 조건 정리</span>
+              <span>공동구매 중개</span>
+              <span>벤더 · 공급사 연결</span>
+              <span>유통 채널 매칭</span>
             </div>
-            <a href="#contact" class="svc-row__arrow" aria-label="공동구매·유통 문의하기" data-select-service="공동구매·벤더·유통">
-              <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M4.5 13.5L13.5 4.5M13.5 4.5H6.5M13.5 4.5V11.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </a>
           </article>
 
           <article class="svc-row reveal-up" data-svc-row>
-            <span class="svc-row__num">03</span>
-            <div class="svc-row__main">
-              <span class="svc-row__en">CONNECT</span>
-              <h3 class="svc-row__title">브랜드 · 셀러 · 공급사 협업</h3>
-            </div>
-            <div class="svc-row__body">
-              <p class="svc-row__desc">
-                서로 필요한 파트너를 찾아 연결합니다. 소개로 끝내지 않고, 협업이 실제 계약과 납품까지 가도록 조건과 일정을 정리합니다.
-              </p>
-              <div class="svc-row__chips">
-                <span>파트너 매칭</span>
-                <span>계약 조건 정리</span>
-                <span>납품 · 운영 연결</span>
+            <div class="svc-row__top">
+              <div class="svc-row__icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+                  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+                </svg>
               </div>
+              <span class="svc-row__en">CONNECT</span>
             </div>
-            <a href="#contact" class="svc-row__arrow" aria-label="파트너 협업 문의하기" data-select-service="파트너 매칭·협업">
-              <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M4.5 13.5L13.5 4.5M13.5 4.5H6.5M13.5 4.5V11.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </a>
+            <h3 class="svc-row__title">브랜드 · 셀러 · 공급사 협업</h3>
+            <p class="svc-row__desc">
+              서로 필요한 파트너를 찾아 연결합니다. 소개로 끝내지 않고, 협업이 실제 계약과 납품까지 가도록 조건과 일정을 정리합니다.
+            </p>
+            <div class="svc-row__chips">
+              <span>파트너 매칭</span>
+              <span>조건 · 일정 정리</span>
+              <span>계약 · 납품 조율</span>
+              <span>사후 관리</span>
+            </div>
           </article>
         </div>
 
@@ -366,6 +209,204 @@
             <span>서비스 범위 상담하기</span>
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 02.5 INTERACTIVE CASE-STUDY STAGE ==================== -->
+    <section class="section references" id="references">
+      <div class="container">
+        <div class="sec-head sec-head--split">
+          <div>
+            <span class="eyebrow reveal-up">SELECTED WORK</span>
+            <h2 class="section-title reveal-up">18년 실무가 만든 <span class="text-accent">검증된 결과</span></h2>
+          </div>
+          <p class="section-desc reveal-up">
+            공공·금융·대기업 현장에서 웹퍼블리싱과 PL·PM으로 쌓아온 기준을, 이제 브랜드의 사이트와 커머스 성장에 그대로 적용합니다.
+          </p>
+        </div>
+
+        <!-- Smooth Sticky Scroll Track -->
+        <div class="case-scroll-track" id="caseScrollTrack">
+        <div class="case-stage reveal-up" id="caseStage">
+          <div class="case-tabs" role="tablist" aria-label="대표 프로젝트 선택">
+            <button type="button" class="case-tab is-active" role="tab" aria-selected="true" data-case-tab="0">
+              <div class="case-tab__top">
+                <span class="case-tab__num">01</span>
+                <span class="case-tab__cat">EDUCATION · PUBLIC</span>
+              </div>
+              <h3>교육부 장애학생 중등교육앱</h3>
+              <p class="case-tab__lead">누구도 소외되지 않는 인터랙티브 수업 화면</p>
+              <div class="case-tab__detail">
+                <div class="case-tab__detail-inner">
+                  <p>특수교육 태블릿 수업 환경에 맞춰 TTS 음성 안내, 게임형 퀴즈 UI, 키보드·명도 대비 접근성을 한 번에 구현했습니다.</p>
+                  <div class="ref-tags"><span>HTML/CSS/JS</span><span>게임형 UI</span><span>TTS · 접근성</span></div>
+                </div>
+              </div>
+            </button>
+
+            <button type="button" class="case-tab" role="tab" aria-selected="false" data-case-tab="1">
+              <div class="case-tab__top">
+                <span class="case-tab__num">02</span>
+                <span class="case-tab__cat">GAME · BRAND LAUNCH</span>
+              </div>
+              <h3>스페셜포스 리마스터</h3>
+              <p class="case-tab__lead">오픈 일정에 맞춰 기대감을 끌어올린 단계별 런칭</p>
+              <div class="case-tab__detail">
+                <div class="case-tab__detail-inner">
+                  <p>티저 공개부터 사전예약·정식 오픈 랜딩까지 PC·모바일 반응형과 모션 연출을 일정에 맞춰 단계적으로 전개했습니다.</p>
+                  <div class="ref-tags"><span>티저 랜딩</span><span>반응형</span><span>인터랙티브 모션</span></div>
+                </div>
+              </div>
+            </button>
+
+            <button type="button" class="case-tab" role="tab" aria-selected="false" data-case-tab="2">
+              <div class="case-tab__top">
+                <span class="case-tab__num">03</span>
+                <span class="case-tab__cat">ACCESSIBILITY · KWCAG</span>
+              </div>
+              <h3>웹접근성 인증마크 획득 · 갱신</h3>
+              <p class="case-tab__lead">심사 통과를 넘어 누구나 쓰기 편한 구조로</p>
+              <div class="case-tab__detail">
+                <div class="case-tab__detail-inner">
+                  <p>키보드 초점 이동, 대체 텍스트, 명도 대비, 스크린리더 호환까지 꼼꼼히 정비해 인증마크 획득과 갱신을 다수 완료했습니다.</p>
+                  <div class="ref-tags"><span>인증마크 다수</span><span>KWCAG</span><span>스크린리더</span></div>
+                </div>
+              </div>
+            </button>
+          </div>
+
+          <!-- Synchronized Browser Preview -->
+          <div class="case-viewer">
+            <div class="case-viewer__bar">
+              <div class="ref-browser-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+              <span class="case-viewer__label" id="caseViewerLabel">CASE 01 · EDUCATION &amp; ACCESSIBILITY</span>
+            </div>
+            <div class="case-viewer__screen">
+              <figure class="case-shot is-active" data-case-shot="0">
+                <img src="assets/work-edu.jpg" alt="교육부 장애학생 중등교육앱 인터랙티브 화면" />
+                <figcaption>
+                  <strong>태블릿 수업 · 게임형 인터랙션 · TTS 접근성</strong>
+                  <span>화면 구조 설계 · 반응형 퍼블리싱</span>
+                </figcaption>
+              </figure>
+              <figure class="case-shot" data-case-shot="1">
+                <div class="sf-visual" role="img" aria-label="스페셜포스 리마스터 타이포그래픽 쇼케이스">
+                  <div class="sf-visual__lines" aria-hidden="true"></div>
+                  <div class="sf-visual__top">
+                    <span class="sf-visual__tag">TEASER · LAUNCH · MOTION</span>
+                    <span class="sf-visual__ver">PC · MOBILE</span>
+                  </div>
+                  <div class="sf-visual__center">
+                    <span class="sf-visual__title">SPECIAL<br />FORCE</span>
+                    <span class="sf-visual__sub">REMASTER</span>
+                  </div>
+                  <div class="sf-visual__foot">
+                    <span>STAGE 01 TEASER</span>
+                    <span>STAGE 02 PRE-ORDER</span>
+                    <span>STAGE 03 GRAND OPEN</span>
+                  </div>
+                </div>
+                <figcaption>
+                  <strong>티저 → 사전예약 → 정식 오픈 단계별 전개</strong>
+                  <span>PC·모바일 반응형 · 모션 구현</span>
+                </figcaption>
+              </figure>
+              <figure class="case-shot" data-case-shot="2">
+                <img src="assets/work-a11y.jpg" alt="공공·금융 웹접근성 인증마크 프로젝트" />
+                <figcaption>
+                  <strong>KWCAG 기준 키보드·스크린리더 전면 정비</strong>
+                  <span>웹접근성 인증마크 획득 · 갱신 다수</span>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+        </div>
+
+        <!-- Enterprise Track Record Strip -->
+        <div class="track-record reveal-up">
+          <div class="track-record__head">
+            <div>
+              <span class="ref-cat">18 YEARS TRACK RECORD</span>
+              <h3>대기업 · 금융 · 커머스 현장에서 검증된 실무 기준</h3>
+            </div>
+            <div class="track-badges">
+              <span><b>18년</b> 실무 경력</span>
+              <span><b>원스톱</b> 제작·유통·협업</span>
+              <span><b>다수</b> 웹접근성 인증</span>
+            </div>
+          </div>
+          <div class="track-logos">
+            <div class="client-pill client-pill--hana">
+              <div class="client-logo" aria-hidden="true">
+                <svg viewBox="0 0 28 28" width="24" height="24" fill="none"><rect x="3" y="4" width="5.5" height="20" rx="2" fill="currentColor"/><rect x="19.5" y="4" width="5.5" height="20" rx="2" fill="currentColor"/><path d="M8.5 14h11" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/><circle cx="14" cy="6.5" r="2.6" fill="currentColor"/></svg>
+                <span class="client-word">HANA</span>
+              </div>
+              <strong>하나증권</strong>
+              <span>MTS</span>
+            </div>
+
+            <div class="client-pill client-pill--kia">
+              <div class="client-logo" aria-hidden="true">
+                <svg viewBox="0 0 76 22" width="66" height="20" fill="none"><path d="M4 19V3h4.2v7.2L17.4 3h5.4l-9.2 7.3L23.2 19h-5.6l-7.2-6.2L8.2 14.6V19H4Zm25.5 0V3h4.4v16h-4.4Zm12.2 0L51.4 3h4.6l9.6 16h-4.8l-2-3.5h-9.9l-2 3.5h-5.2Zm9.3-7.2h5.7L53.8 6.8l-2.8 5Z" fill="currentColor"/></svg>
+              </div>
+              <strong>기아자동차</strong>
+              <span>상용차</span>
+            </div>
+
+            <div class="client-pill client-pill--samsung">
+              <div class="client-logo" aria-hidden="true">
+                <span class="client-word client-word--samsung">SAMSUNG</span>
+              </div>
+              <strong>삼성전자</strong>
+              <span>ENTERPRISE</span>
+            </div>
+
+            <div class="client-pill client-pill--lg">
+              <div class="client-logo" aria-hidden="true">
+                <svg viewBox="0 0 28 28" width="24" height="24" fill="none"><circle cx="14" cy="14" r="11.5" stroke="currentColor" stroke-width="2.4"/><path d="M13 8.5v9h4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="11" r="1.4" fill="currentColor"/></svg>
+                <span class="client-word">LG</span>
+              </div>
+              <strong>LG전자</strong>
+              <span>ENTERPRISE</span>
+            </div>
+
+            <div class="client-pill client-pill--ssg">
+              <div class="client-logo" aria-hidden="true">
+                <span class="client-word client-word--ssg">SSG<i>.COM</i></span>
+              </div>
+              <strong>SSG.COM</strong>
+              <span>COMMERCE</span>
+            </div>
+
+            <div class="client-pill client-pill--melon">
+              <div class="client-logo" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none"><circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="2.6"/><circle cx="12" cy="12" r="3.5" fill="currentColor"/></svg>
+                <span class="client-word client-word--melon">Melon</span>
+              </div>
+              <strong>멜론</strong>
+              <span>SERVICE</span>
+            </div>
+
+            <div class="client-pill client-pill--shinhan">
+              <div class="client-logo" aria-hidden="true">
+                <svg viewBox="0 0 28 28" width="24" height="24" fill="none"><circle cx="14" cy="14" r="11" stroke="currentColor" stroke-width="2.3"/><path d="M8.5 16.5c2.2-5 8.8-5 11 0" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/><circle cx="14" cy="10" r="2.2" fill="currentColor"/></svg>
+                <span class="client-word">Shinhan</span>
+              </div>
+              <strong>신한은행</strong>
+              <span>FINANCE</span>
+            </div>
+
+            <div class="client-pill client-pill--woori">
+              <div class="client-logo" aria-hidden="true">
+                <svg viewBox="0 0 28 28" width="24" height="24" fill="none"><circle cx="14" cy="14" r="10.5" stroke="currentColor" stroke-width="3.2"/><path d="M9.5 12l2.2 5.5L14 13l2.3 4.5L18.5 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span class="client-word">WOORI</span>
+              </div>
+              <strong>우리은행</strong>
+              <span>FINANCE</span>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -381,13 +422,13 @@
           </h2>
 
           <p class="approach-manifesto" id="manifestoText">
-            브랜드가 멈추는 지점은 대개 만드는 단계가 아니라 연결되는 단계입니다. 사이트는 열렸는데 팔 곳이 없거나, 상품은 좋은데 소개할 페이지가 없는 식으로요. 그래서 U-VIBE는 기획 첫 자리에서 "이 브랜드가 어디서 팔릴 것인가"를 먼저 정하고, 그 답에 맞춰 사이트와 유통 구조를 함께 만듭니다.
+            브랜드가 멈추는 지점은 대개 만드는 단계가 아니라 연결되는 단계입니다. 사이트는 열렸는데 연결될 채널이 없거나, 상품은 좋은데 소개할 페이지가 없는 식으로요. 그래서 U-VIBE는 기획 첫 자리에서 "이 상품이 어떤 파트너·채널과 맞물릴 것인가"를 먼저 정리하고, 그 답에 맞춰 웹 제작과 공구·유통 중개를 함께 설계합니다.
           </p>
 
           <div class="approach-points">
             <div class="approach-point reveal-up">
               <span class="approach-point__num">01</span>
-              <p>기획 · 제작 · 유통을 한 팀이 보기 때문에 사이에서 빠지는 일이 없습니다</p>
+              <p>웹 제작과 공구·유통 중개를 한 팀이 함께 보기 때문에 사이에서 빠지는 일이 없습니다</p>
             </div>
             <div class="approach-point reveal-up">
               <span class="approach-point__num">02</span>
@@ -400,80 +441,78 @@
           </div>
         </div>
 
-        <!-- Right: Clean Bright One-Team Ecosystem Card -->
+        <!-- Right: Interactive Before/After Comparison Card (Why U-VIBE) -->
         <div class="approach__visual reveal-up">
-          <div class="hub-card">
-            <div class="hub-card__head">
-              <span class="hub-card__status">
-                <span class="flow-dot"></span>
-                <span>DIGITAL × COMMERCE SYNERGY</span>
-              </span>
-              <span class="hub-card__badge">ONE TEAM</span>
-            </div>
-
-            <div class="hub-diagram" aria-hidden="true">
-              <div class="hub-ring hub-ring--outer"></div>
-              <div class="hub-ring hub-ring--inner"></div>
-
-              <svg class="hub-lines" viewBox="0 0 420 260" fill="none">
-                <defs>
-                  <linearGradient id="lightBeam1" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#60a5fa"/>
-                    <stop offset="100%" stop-color="#7c3aed"/>
-                  </linearGradient>
-                  <linearGradient id="lightBeam2" x1="100%" y1="0%" x2="0%" y2="100%">
-                    <stop offset="0%" stop-color="#ec4899"/>
-                    <stop offset="100%" stop-color="#6366f1"/>
-                  </linearGradient>
-                </defs>
-                <path d="M 80 60 Q 150 95 210 130" stroke="rgba(77,36,140,0.12)" stroke-width="1.5"/>
-                <path class="hub-beam" d="M 80 60 Q 150 95 210 130" stroke="url(#lightBeam1)" stroke-width="2.2" stroke-dasharray="36 180"/>
-
-                <path d="M 340 60 Q 270 95 210 130" stroke="rgba(77,36,140,0.12)" stroke-width="1.5"/>
-                <path class="hub-beam hub-beam--d1" d="M 340 60 Q 270 95 210 130" stroke="url(#lightBeam2)" stroke-width="2.2" stroke-dasharray="36 180"/>
-
-                <path d="M 210 218 L 210 130" stroke="rgba(77,36,140,0.12)" stroke-width="1.5"/>
-                <path class="hub-beam hub-beam--d2" d="M 210 218 L 210 130" stroke="url(#lightBeam1)" stroke-width="2.2" stroke-dasharray="30 140"/>
-              </svg>
-
-              <div class="hub-core">
-                <img src="assets/logo-mark.svg" alt="" />
-              </div>
-
-              <div class="hub-node hub-node--tl">
-                <span class="hub-dot hub-dot--sky"></span>
-                <div>
-                  <small>01 BUILD</small>
-                  <strong>기획 · 제작</strong>
-                </div>
-              </div>
-
-              <div class="hub-node hub-node--tr">
-                <span class="hub-dot hub-dot--violet"></span>
-                <div>
-                  <small>02 COMMERCE</small>
-                  <strong>공동구매 · 유통</strong>
-                </div>
-              </div>
-
-              <div class="hub-node hub-node--bc">
-                <span class="hub-dot hub-dot--pink"></span>
-                <div>
-                  <small>03 CONNECT</small>
-                  <strong>파트너 · 운영</strong>
-                </div>
+          <div class="compare-card" id="compareCard">
+            <div class="compare-card__head">
+              <span class="compare-card__eyebrow">WHY U-VIBE</span>
+              <div class="compare-switch" role="tablist" aria-label="작업 방식 비교">
+                <button type="button" class="compare-btn is-active" role="tab" aria-selected="true" data-compare="uvibe">U-VIBE 원팀</button>
+                <button type="button" class="compare-btn" role="tab" aria-selected="false" data-compare="typical">일반 외주</button>
               </div>
             </div>
 
-            <div class="hub-bento">
-              <div class="hub-tile">
-                <span class="hub-tile__label">ONE TEAM FLOW</span>
-                <strong>기획 → 제작 → 유통</strong>
+            <div class="compare-stage">
+              <!-- U-VIBE One Team Mode -->
+              <div class="compare-panel is-active" data-compare-panel="uvibe">
+                <div class="compare-flow compare-flow--good">
+                  <div class="c-step">
+                    <span class="c-step__num">01</span>
+                    <div>
+                      <strong>채널·전환 방향 먼저 정리</strong>
+                      <p>"어떤 파트너·채널과 연결할지"를 기획 첫 자리에서 확정합니다.</p>
+                    </div>
+                  </div>
+                  <div class="c-step">
+                    <span class="c-step__num">02</span>
+                    <div>
+                      <strong>웹사이트 제작 + 공구·유통 중개 동시 진행</strong>
+                      <p>웹 제작과 파트너 연결이 따로 놀지 않고 한 방향으로 맞물립니다.</p>
+                    </div>
+                  </div>
+                  <div class="c-step">
+                    <span class="c-step__num">03</span>
+                    <div>
+                      <strong>파트너 매칭 · 조건 조율 · 운영까지 연결</strong>
+                      <p>런칭 이후에도 실제 계약과 납품이 이어지도록 기준을 함께 정리합니다.</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="compare-result compare-result--good">
+                  <span>✓</span>
+                  <strong>만들고 끝이 아니라, 시장에 닿는 연결까지 한 팀으로 완결</strong>
+                </div>
               </div>
-              <div class="hub-tile">
-                <span class="hub-tile__label">PARTNER MATCH</span>
-                <strong>브랜드 <em>⇄</em> 셀러 <em>⇄</em> 공급사</strong>
-                <small>실제 계약과 납품까지 이어지는 연결</small>
+
+              <!-- Typical Agency Mode -->
+              <div class="compare-panel" data-compare-panel="typical">
+                <div class="compare-flow compare-flow--bad">
+                  <div class="c-step">
+                    <span class="c-step__num">01</span>
+                    <div>
+                      <strong>제작 따로 · 중개 따로</strong>
+                      <p>각자 영역만 보고 진행해 브랜드 메시지와 유통 연결이 끊깁니다.</p>
+                    </div>
+                  </div>
+                  <div class="c-step">
+                    <span class="c-step__num">02</span>
+                    <div>
+                      <strong>사이트 오픈 후 "어디와 연결하지?"</strong>
+                      <p>보기 좋은 페이지는 열렸지만 유입·공동구매·벤더 연결이 막힙니다.</p>
+                    </div>
+                  </div>
+                  <div class="c-step">
+                    <span class="c-step__num">03</span>
+                    <div>
+                      <strong>납품 완료와 동시에 지원 종료</strong>
+                      <p>운영 중 수정이나 채널 확장이 필요할 때 다시 처음부터 찾게 됩니다.</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="compare-result compare-result--bad">
+                  <span>!</span>
+                  <strong>단계 사이가 끊어져 시간과 비용이 이중으로 듭니다</strong>
+                </div>
               </div>
             </div>
           </div>
@@ -516,6 +555,7 @@
               </div>
               <h3>진단과 제안</h3>
               <p>상품과 시장을 본 뒤 필요한 범위를 정리해 제안서로 보내드립니다. 문제, 범위, 일정, 비용 순서로 정리합니다.</p>
+              <span class="process-card__badge">견적·일정 확정</span>
             </article>
 
             <article class="process-card" data-step="3">
@@ -524,7 +564,7 @@
                 <span class="process-card__en">BUILD &amp; SETUP</span>
               </div>
               <h3>제작과 세팅</h3>
-              <p>사이트 제작과 퍼블리싱, 상품 구조와 판매 채널 세팅을 진행합니다. 중간 공유는 정해진 주기에 맞춰 드립니다.</p>
+              <p>사이트 제작·퍼블리싱과 함께 공구·유통 중개를 위한 제안 자료와 진행 조건을 정비합니다. 중간 공유는 정해진 주기에 맞춰 드립니다.</p>
             </article>
 
             <article class="process-card" data-step="4">
@@ -563,7 +603,7 @@
           <article class="partner-card is-highlighted reveal-up" data-partner-card="brand">
             <div class="partner-card__badge">브랜드</div>
             <h3>브랜드 오너 · 창업자</h3>
-            <p>제품과 이야기는 있는데 온라인에 보여줄 자리가 없는 분. 사이트와 판매 구조를 처음부터 같이 만듭니다.</p>
+            <p>제품과 이야기는 있는데 온라인에 보여줄 자리가 없는 분. 사이트 제작부터 공구·유통 파트너 연결까지 처음부터 같이 설계합니다.</p>
             <button type="button" class="partner-card__cta" data-select-role="브랜드 오너 · 창업자">
               <span>브랜드 상황으로 문의하기</span>
               <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -696,6 +736,13 @@
                   </div>
                 </div>
               </div>
+
+              <div class="contact-kmong">
+                <a href="https://kmong.com/@%EA%BF%80%EC%83%81" target="_blank" rel="noopener noreferrer" class="btn btn--outline magnetic" data-magnetic>
+                  <span>크몽에서 문의하기</span>
+                  <svg width="15" height="15" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4.5 13.5L13.5 4.5M13.5 4.5H6.5M13.5 4.5V11.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </a>
+              </div>
             </div>
 
             <form class="contact-form" id="contactForm" novalidate>
@@ -724,14 +771,20 @@
                   <input type="text" id="clientName" name="name" class="form-input" placeholder="예: 홍길동 / 유바이브" required />
                 </div>
                 <div class="form-group">
-                  <label class="form-label" for="clientContact">이메일 또는 연락처 *</label>
-                  <input type="text" id="clientContact" name="contact" class="form-input" placeholder="example@domain.com" required />
+                  <label class="form-label" for="clientContact">연락받을 이메일 또는 전화번호 *</label>
+                  <input type="text" id="clientContact" name="contact" class="form-input" placeholder="example@domain.com / 010-0000-0000" required />
                 </div>
               </div>
 
               <div class="form-group">
                 <label class="form-label" for="clientMessage">지금 막혀 있는 지점이나 원하는 방향 *</label>
                 <textarea id="clientMessage" name="message" class="form-input form-textarea" rows="4" placeholder="현재 상황과 목표를 편하게 적어주세요." required></textarea>
+              </div>
+
+              <!-- Live Recommended Plan Diagnostic -->
+              <div class="plan-preview" id="planPreview" aria-live="polite">
+                <span class="plan-preview__badge">추천 시작 플랜</span>
+                <p id="planPreviewText"><strong>브랜드 오너 · 창업자</strong> — 브랜드 공식 사이트·전환 UX 설계와 공구·유통 연결 방향을 한 번에 정리하는 진단 제안서로 시작합니다.</p>
               </div>
 
               <button type="submit" class="btn btn--primary btn--lg btn--full magnetic" id="formSubmitBtn" data-magnetic>
@@ -764,31 +817,38 @@
           </a>
           <p>디지털과 커머스를 연결하는 크리에이티브 파트너</p>
         </div>
+      </div>
 
-        <nav class="footer__nav" aria-label="하단 메뉴">
-          <a href="#services">서비스</a>
-          <a href="#approach">회사 소개</a>
-          <a href="#process">진행 방식</a>
-          <a href="#faq">자주 묻는 질문</a>
-          <a href="#contact">문의하기</a>
-        </nav>
+      <div class="footer__meta">
+        <span>유바이브 (U-VIBE)</span>
+        <span>대표 김용상</span>
+        <span>사업자등록번호 334-27-02155</span>
+        <span>경기도 광주시</span>
       </div>
 
       <div class="footer__bottom">
         <span>© 2026 U-VIBE. All rights reserved.</span>
-        <a href="#hero" class="back-to-top magnetic" data-magnetic>
-          <span>BACK TO TOP</span>
-          <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M8 13V3M8 3L3.5 7.5M8 3L12.5 7.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </a>
       </div>
     </div>
   </footer>
+
+  <!-- Floating Scroll-To-Top Button with Live Progress Ring -->
+  <button type="button" class="floating-top" id="floatingTop" aria-label="맨 위로 이동">
+    <svg class="floating-top__ring" viewBox="0 0 48 48" aria-hidden="true">
+      <circle class="floating-top__track" cx="24" cy="24" r="21" />
+      <circle class="floating-top__progress" id="floatingTopRing" cx="24" cy="24" r="21" />
+    </svg>
+    <svg class="floating-top__arrow" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+      <path d="M9 14V4M9 4L4.5 8.5M9 4L13.5 8.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </button>
 
   <!-- Libraries: GSAP 3 + ScrollTrigger + Lenis Smooth Scroll -->
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
 
+  <script src="js/hero-motion.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>
