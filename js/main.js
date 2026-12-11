@@ -442,14 +442,14 @@
         if (!res.ok) throw new Error('FormSubmit error');
 
         if (formSuccessSummary) {
-          formSuccessSummary.textContent = `[${selectedRole}] ${nameEl.value.trim()}님의 문의(${selectedServices || '일반 상담'})가 sesses66@hanmail.net으로 전송되었습니다. 확인 후 빠르게 회신드리겠습니다.`;
+          formSuccessSummary.textContent = `[${selectedRole}] ${nameEl.value.trim()}님의 문의(${selectedServices || '일반 상담'})가 정상적으로 접수되었습니다. 확인 후 빠르게 회신드리겠습니다.`;
         }
         if (formSuccess) {
           formSuccess.classList.add('is-visible');
           spawnCelebrationParticles(formSuccess);
         }
       } catch (err) {
-        alert('자동 전송 중 오류가 발생했습니다. sesses66@hanmail.net 으로 직접 메일을 보내주시거나 잠시 후 다시 시도해 주세요.');
+        alert('문의 전송 중 일시적인 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.');
       } finally {
         if (submitBtn) submitBtn.disabled = false;
         if (submitText) submitText.textContent = '프로젝트 문의 보내기';
