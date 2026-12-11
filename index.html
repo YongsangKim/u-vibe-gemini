@@ -356,37 +356,87 @@
             </div>
           </div>
 
-          <!-- Right: Layered Parallax Visual Showcase -->
+          <!-- Right: Unified Dark Aurora Ecosystem Hub -->
           <div class="approach-visual">
-            <div class="visual-stage" id="approachStage">
-              <div class="visual-ring visual-ring--outer"></div>
-              <div class="visual-ring visual-ring--inner"></div>
+            <div class="approach-hub spotlight-card" id="approachStage">
+              <div class="spotlight-card__glow"></div>
+              <div class="approach-hub__aura" aria-hidden="true"></div>
 
-              <div class="visual-card visual-card--main" data-parallax="0.08">
-                <img src="assets/ribbon-connect.jpg" alt="디지털과 커머스를 연결하는 U-VIBE 리본 비주얼" loading="lazy" />
-                <div class="visual-card__caption">
+              <div class="approach-hub__head">
+                <span class="approach-hub__status">
                   <span class="pulse-dot"></span>
                   <span>DIGITAL × COMMERCE SYNERGY</span>
+                </span>
+                <span class="approach-hub__tag">ONE TEAM</span>
+              </div>
+
+              <div class="approach-hub__diagram" aria-hidden="true">
+                <div class="hub-ring hub-ring--outer"></div>
+                <div class="hub-ring hub-ring--inner"></div>
+
+                <!-- Luminous Flow Beams -->
+                <svg class="hub-lines" viewBox="0 0 420 260" fill="none">
+                  <defs>
+                    <linearGradient id="hubBeam1" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#94d2fb"/>
+                      <stop offset="100%" stop-color="#b080f6"/>
+                    </linearGradient>
+                    <linearGradient id="hubBeam2" x1="100%" y1="0%" x2="0%" y2="100%">
+                      <stop offset="0%" stop-color="#f492e7"/>
+                      <stop offset="100%" stop-color="#92a0f9"/>
+                    </linearGradient>
+                  </defs>
+                  <path d="M 78 62 Q 150 96 210 130" stroke="rgba(255,255,255,0.1)" stroke-width="1.5"/>
+                  <path class="hub-beam" d="M 78 62 Q 150 96 210 130" stroke="url(#hubBeam1)" stroke-width="2" stroke-dasharray="36 180"/>
+
+                  <path d="M 342 62 Q 270 96 210 130" stroke="rgba(255,255,255,0.1)" stroke-width="1.5"/>
+                  <path class="hub-beam hub-beam--delay1" d="M 342 62 Q 270 96 210 130" stroke="url(#hubBeam2)" stroke-width="2" stroke-dasharray="36 180"/>
+
+                  <path d="M 210 218 L 210 130" stroke="rgba(255,255,255,0.1)" stroke-width="1.5"/>
+                  <path class="hub-beam hub-beam--delay2" d="M 210 218 L 210 130" stroke="url(#hubBeam1)" stroke-width="2" stroke-dasharray="30 140"/>
+                </svg>
+
+                <!-- Center U-VIBE Core -->
+                <div class="hub-core">
+                  <img src="assets/logo-mark.svg" alt="" />
+                </div>
+
+                <!-- 3 Connected Nodes -->
+                <div class="hub-node hub-node--tl">
+                  <span class="hub-node__dot hub-node__dot--sky"></span>
+                  <div>
+                    <small>01 BUILD</small>
+                    <strong>기획 · 제작</strong>
+                  </div>
+                </div>
+
+                <div class="hub-node hub-node--tr">
+                  <span class="hub-node__dot hub-node__dot--violet"></span>
+                  <div>
+                    <small>02 COMMERCE</small>
+                    <strong>공동구매 · 유통</strong>
+                  </div>
+                </div>
+
+                <div class="hub-node hub-node--bc">
+                  <span class="hub-node__dot hub-node__dot--pink"></span>
+                  <div>
+                    <small>03 CONNECT</small>
+                    <strong>파트너 · 운영</strong>
+                  </div>
                 </div>
               </div>
 
-              <div class="visual-card visual-card--float-top" data-parallax="-0.12">
-                <img src="assets/bg-aura.jpg" alt="" aria-hidden="true" loading="lazy" />
-                <div class="visual-card__overlay">
-                  <span class="visual-stat__label">ONE TEAM FLOW</span>
-                  <strong class="visual-stat__val">기획 → 제작 → 유통</strong>
+              <div class="approach-hub__bento">
+                <div class="hub-stat">
+                  <span class="hub-stat__label">ONE TEAM FLOW</span>
+                  <strong class="hub-stat__val">기획 → 제작 → 유통</strong>
                 </div>
-              </div>
-
-              <div class="visual-card visual-card--float-bottom" data-parallax="0.14">
-                <div class="visual-chip-row">
-                  <span>브랜드</span>
-                  <span class="arrow">⇄</span>
-                  <span>셀러</span>
-                  <span class="arrow">⇄</span>
-                  <span>공급사</span>
+                <div class="hub-stat">
+                  <span class="hub-stat__label">PARTNER MATCH</span>
+                  <strong class="hub-stat__val">브랜드 <em>⇄</em> 셀러 <em>⇄</em> 공급사</strong>
+                  <span class="hub-stat__sub">실제 계약과 납품까지 이어지는 연결</span>
                 </div>
-                <p>실제 계약과 납품까지 이어지는 연결</p>
               </div>
             </div>
           </div>
