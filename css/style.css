@@ -28,7 +28,7 @@
   --text-dim: rgba(236, 233, 252, 0.42);
 
   --font-ko: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-display: 'Syne', 'Plus Jakarta Sans', var(--font-ko);
+  --font-display: 'Plus Jakarta Sans', 'Outfit', var(--font-ko);
 
   /* Layout */
   --container: 1240px;
@@ -1087,9 +1087,11 @@ img {
 
 .service-card__index {
   font-family: var(--font-display);
-  font-size: 36px;
-  font-weight: 800;
-  color: rgba(255, 255, 255, 0.08);
+  font-variant-numeric: tabular-nums;
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: rgba(255, 255, 255, 0.12);
   transition: color 0.35s ease;
 }
 
@@ -1489,8 +1491,9 @@ img {
   display: grid;
   place-items: center;
   font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
   font-size: 15px;
-  font-weight: 800;
+  font-weight: 700;
   color: var(--text-dim);
   transition: all 0.45s var(--ease-out-expo);
   z-index: 2;
