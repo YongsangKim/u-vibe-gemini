@@ -137,13 +137,140 @@
           </div>
         </div>
 
-        <!-- Right: 3D Optical Crystal Glass Sculpture Showcase -->
+        <!-- Right: Live Interactive UI Showcase (Toss / Stripe Style) -->
         <div class="hero__visual reveal-hero">
-          <div class="sculpture-card" id="heroSculpture" data-tilt>
-            <div class="sculpture-card__frame">
-              <img src="assets/hero-sculpture.jpg" alt="디지털과 커머스의 연결을 상징하는 U-VIBE 3D 크리스탈 글래스 오브제" class="sculpture-card__img" />
-              <div class="sculpture-card__shine" aria-hidden="true"></div>
+          <div class="showcase-board" id="heroShowcase" data-tilt>
+            <!-- Top Interactive Window Header -->
+            <div class="sb-header">
+              <div class="sb-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <div class="sb-tabs" role="tablist" aria-label="U-VIBE 라이브 프리뷰">
+                <button type="button" class="sb-tab is-active" role="tab" aria-selected="true" data-sb-tab="0">웹사이트</button>
+                <button type="button" class="sb-tab" role="tab" aria-selected="false" data-sb-tab="1">유통·공구</button>
+                <button type="button" class="sb-tab" role="tab" aria-selected="false" data-sb-tab="2">파트너 매칭</button>
+              </div>
+              <span class="sb-live"><i class="sb-live__dot"></i>LIVE</span>
             </div>
+
+            <!-- Stage Panels -->
+            <div class="sb-stage">
+              <!-- Panel 0: Website & Publishing -->
+              <div class="sb-panel is-active" data-sb-panel="0">
+                <div class="sb-browser">
+                  <div class="sb-browser__url">
+                    <span class="sb-lock"></span>
+                    <span>brand-store.uvibe.kr</span>
+                    <span class="sb-status-pill">런칭 완료</span>
+                  </div>
+                  <div class="sb-browser__hero">
+                    <div class="sb-browser__copy">
+                      <span class="sb-mini-tag">BRAND WEBSITE</span>
+                      <strong>브랜드 첫인상부터<br />문의 전환까지 설계</strong>
+                      <div class="sb-mini-btns">
+                        <span class="sb-mini-btn sb-mini-btn--dark">프로젝트 문의</span>
+                        <span class="sb-mini-btn">카탈로그</span>
+                      </div>
+                    </div>
+                    <div class="sb-browser__card">
+                      <span class="sb-kpi-label">문의 전환율</span>
+                      <strong class="sb-kpi-val">+184%</strong>
+                      <div class="sb-mini-bars" aria-hidden="true">
+                        <i style="height:36%"></i>
+                        <i style="height:54%"></i>
+                        <i style="height:48%"></i>
+                        <i style="height:78%"></i>
+                        <i class="is-peak" style="height:100%"></i>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="sb-foot-metrics">
+                  <div class="sb-metric-chip">
+                    <span class="sb-check">✓</span>
+                    <div><b>반응형 퍼블리싱</b><small>PC · 모바일 최적화</small></div>
+                  </div>
+                  <div class="sb-metric-chip">
+                    <span class="sb-check">✓</span>
+                    <div><b>전환 UX 구조</b><small>문의 동선 설계</small></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Panel 1: Commerce & Group Buying -->
+              <div class="sb-panel" data-sb-panel="1">
+                <div class="sb-chart-card">
+                  <div class="sb-chart-card__head">
+                    <div>
+                      <span class="sb-mini-tag">COMMERCE FLOW</span>
+                      <strong>공동구매 · 유통 채널 현황</strong>
+                    </div>
+                    <span class="sb-trend-badge">▲ 채널 확장</span>
+                  </div>
+                  <svg class="sb-chart-svg" viewBox="0 0 360 110" fill="none" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="sbAreaGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#7c3aed" stop-opacity="0.22"/>
+                        <stop offset="100%" stop-color="#7c3aed" stop-opacity="0"/>
+                      </linearGradient>
+                      <linearGradient id="sbLineGrad" x1="0" y1="0" x2="1" y2="0">
+                        <stop offset="0%" stop-color="#60a5fa"/>
+                        <stop offset="55%" stop-color="#4d248c"/>
+                        <stop offset="100%" stop-color="#e879c5"/>
+                      </linearGradient>
+                    </defs>
+                    <path d="M 8 92 C 58 88, 76 68, 122 64 C 170 60, 196 38, 248 32 C 292 27, 322 14, 352 10 L 352 106 L 8 106 Z" fill="url(#sbAreaGrad)"/>
+                    <path class="sb-chart-line" d="M 8 92 C 58 88, 76 68, 122 64 C 170 60, 196 38, 248 32 C 292 27, 322 14, 352 10" stroke="url(#sbLineGrad)" stroke-width="3" stroke-linecap="round"/>
+                    <circle cx="248" cy="32" r="4.5" fill="#4d248c" stroke="#fff" stroke-width="2"/>
+                    <circle cx="352" cy="10" r="5.5" fill="#e879c5" stroke="#fff" stroke-width="2"/>
+                  </svg>
+                </div>
+
+                <div class="sb-progress-list">
+                  <div class="sb-prog-item">
+                    <div class="sb-prog-item__top"><span>판매 단위 · 공동구매 기획</span><b>세팅 완료</b></div>
+                    <div class="sb-prog-track"><i style="width: 100%"></i></div>
+                  </div>
+                  <div class="sb-prog-item">
+                    <div class="sb-prog-item__top"><span>벤더 · 유통 채널 연결</span><b>진행 중</b></div>
+                    <div class="sb-prog-track"><i style="width: 84%"></i></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Panel 2: Partner Matching -->
+              <div class="sb-panel" data-sb-panel="2">
+                <div class="sb-match-list">
+                  <div class="sb-match-item">
+                    <span class="sb-avatar sb-avatar--sky">B</span>
+                    <div class="sb-match-item__info">
+                      <strong>라이프스타일 브랜드 <em>⇄</em> 커머스 셀러</strong>
+                      <span>공동구매 일정 · 판매 조건 확정</span>
+                    </div>
+                    <span class="sb-pill-ok">매칭 완료</span>
+                  </div>
+                  <div class="sb-match-item">
+                    <span class="sb-avatar sb-avatar--violet">S</span>
+                    <div class="sb-match-item__info">
+                      <strong>제조 · 도매 공급사 <em>⇄</em> 유통 벤더</strong>
+                      <span>납품 단가 · 채널 입점 정리</span>
+                    </div>
+                    <span class="sb-pill-ok">계약 진행</span>
+                  </div>
+                  <div class="sb-match-item">
+                    <span class="sb-avatar sb-avatar--pink">U</span>
+                    <div class="sb-match-item__info">
+                      <strong>신규 창업 브랜드 <em>⇄</em> 공식몰 · 판로</strong>
+                      <span>사이트 제작 + 초기 유통 동시 세팅</span>
+                    </div>
+                    <span class="sb-pill-live">원팀 운영</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bottom Integrated Flow Bar -->
             <div class="sculpture-card__bar">
               <div class="sculpture-card__flow">
                 <span class="flow-dot"></span>

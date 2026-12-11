@@ -129,25 +129,59 @@
   updateScrollUI();
 
   /* ------------------------------------------------------------------------
-     4. 3D SCULPTURE TILT & MAGNETIC BUTTONS
+     4. LIVE HERO INTERACTIVE SHOWCASE + 3D TILT & MAGNETIC BUTTONS
      ------------------------------------------------------------------------ */
+  const heroShowcase = document.getElementById('heroShowcase');
+  const sbTabs = document.querySelectorAll('[data-sb-tab]');
+  const sbPanels = document.querySelectorAll('[data-sb-panel]');
+
+  if (sbTabs.length && sbPanels.length) {
+    let sbIndex = 0;
+    let sbTimer = null;
+
+    function showShowcaseTab(idx) {
+      sbIndex = idx;
+      sbTabs.forEach((t, i) => {
+        const active = i === idx;
+        t.classList.toggle('is-active', active);
+        t.setAttribute('aria-selected', String(active));
+      });
+      sbPanels.forEach((p, i) => p.classList.toggle('is-active', i === idx));
+    }
+
+    sbTabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => {
+        showShowcaseTab(i);
+        if (sbTimer) { clearInterval(sbTimer); sbTimer = null; }
+      });
+    });
+
+    if (!prefersReduced) {
+      sbTimer = setInterval(() => {
+        showShowcaseTab((sbIndex + 1) % sbTabs.length);
+      }, 4200);
+      if (heroShowcase) {
+        heroShowcase.addEventListener('mouseenter', () => {
+          if (sbTimer) { clearInterval(sbTimer); sbTimer = null; }
+        });
+      }
+    }
+  }
+
   const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
   if (isFinePointer && !prefersReduced) {
-    const sculpture = document.getElementById('heroSculpture');
-    if (sculpture) {
-      sculpture.addEventListener('pointermove', (e) => {
-        const rect = sculpture.getBoundingClientRect();
+    if (heroShowcase) {
+      heroShowcase.addEventListener('pointermove', (e) => {
+        const rect = heroShowcase.getBoundingClientRect();
         const x = e.clientX - rect.left;
         const y = e.clientY - rect.top;
-        sculpture.style.setProperty('--mx', x + 'px');
-        sculpture.style.setProperty('--my', y + 'px');
-        const rx = ((y / rect.height) - 0.5) * -7;
-        const ry = ((x / rect.width) - 0.5) * 7;
-        sculpture.style.transform = `perspective(1100px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-4px)`;
+        const rx = ((y / rect.height) - 0.5) * -5;
+        const ry = ((x / rect.width) - 0.5) * 5;
+        heroShowcase.style.transform = `perspective(1100px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-3px)`;
       });
-      sculpture.addEventListener('pointerleave', () => {
-        sculpture.style.transform = '';
+      heroShowcase.addEventListener('pointerleave', () => {
+        heroShowcase.style.transform = '';
       });
     }
 
